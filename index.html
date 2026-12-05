@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N1 Daily Study Tracker</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+h1 { color: #24292f; }
+.progress { background: #e5e7eb; border-radius: 8px; height: 20px; overflow: hidden; }
+#progressBar { background: #2da44e; height: 100%; width: 0%; transition: width 0.3s; }
+label { display: block; margin: 10px 0; font-size: 18px; }
+textarea { width: 100%; min-height: 100px; padding: 10px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<h1>N1 Daily Study Tracker</h1>
+<p id="date"></p>
+<label><input type="checkbox" class="task"> Vocabulary (30 new words)</label>
+<label><input type="checkbox" class="task"> Listening (25 min)</label>
+<label><input type="checkbox" class="task"> Speaking (15 min)</label>
+<p id="progressText">0 of 3 done (0%)</p>
+<div class="progress"><div id="progressBar"></div></div>
+<h2>Notes</h2>
+<textarea id="notes" placeholder="Write today's notes..."></textarea>
+<script>
+const dateEl = document.getElementById('date');
+dateEl.textContent = new Date().toLocaleDateString();
+const boxes = document.querySelectorAll('.task');
+const bar = document.getElementById('progressBar');
+const text = document.getElementById('progressText');
+const notes = document.getElementById('notes');
+notes.value = localStorage.getItem('n1-notes') || '';
+notes.addEventListener('input', () => localStorage.setItem('n1-notes', notes.value));
+function update() {
+  const done = document.querySelectorAll('.task:checked').length;
+  const percent = Math.round(done / boxes.length * 100);
+  bar.style.width = percent + '%';
+  text.textContent = done + ' of ' + boxes.length + ' done (' + percent + '%)';
+}
+boxes.forEach(box => box.addEventListener('change', update));
+update();
+</script>
+</body>
+</html>
